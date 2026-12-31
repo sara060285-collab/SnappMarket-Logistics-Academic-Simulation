@@ -1,0 +1,6 @@
+scenario,cost_per_order,cost_saving_per_order,cost_reduction_pct,daily_saving_toman,DT60_pct,TT60_pct,Hyper_Delay_pct,Cost_Target_Met,DT60_Target_Met,TT60_Target_Met,HD_Target_Met,Operational_Feasible,Overall_Target_Met
+Baseline,10000.0,0.0,0.0,0.0,93.0,97.36,0.8,False,True,True,True,True,False
+Picking Improvement,10000.0,0.0,0.0,0.0,93.81,97.36,0.8,False,True,True,True,True,False
+Dispatch Optimization,9832.18,167.82,1.68,8391005.15,93.99,97.36,0.7,False,True,True,True,True,False
+Batching,9440.6,559.4,5.59,27970017.15,92.25,96.61,1.02,False,True,True,False,False,False
+Combined Strategy,9038.23,961.77,9.62,48088292.31,94.3,96.86,0.85,False,True,True,True,True,False

@@ -1,0 +1,7 @@
+,distance_km,picking_time_min,dispatch_wait_min,travel_time_min,batch_size,total_cost
+distance_km,1.0,-0.0,-0.0,0.91,-0.0,0.62
+picking_time_min,-0.0,1.0,-0.0,-0.01,-0.0,0.25
+dispatch_wait_min,-0.0,-0.0,1.0,-0.0,-0.0,-0.03
+travel_time_min,0.91,-0.01,-0.0,1.0,-0.0,0.59
+batch_size,-0.0,-0.0,-0.0,-0.0,1.0,0.0
+total_cost,0.62,0.25,-0.03,0.59,0.0,1.0

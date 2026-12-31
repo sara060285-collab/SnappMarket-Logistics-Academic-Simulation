@@ -1,0 +1,5 @@
+time_slot,orders,avg_cost,avg_distance,avg_total_time
+Afternoon,13586,9993.73,3.89,40.17
+Evening,21357,10074.59,3.9,42.65
+Morning,6698,9879.32,3.84,38.74
+Night,8359,9916.32,3.88,35.82
