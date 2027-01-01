@@ -16,8 +16,9 @@ st.set_page_config(
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-LOGO_PATH = BASE_DIR / "assets" / "snapp-market-color.svg"
-
+LOGO_PATH = BASE_DIR / "assests" / "snapp-market-color.png"
+print("Logo path:", LOGO_PATH)
+print("Logo exists:", LOGO_PATH.exists())
 # =========================================================
 # LOAD DATASET
 # =========================================================
@@ -46,20 +47,7 @@ def render_html(html):
 # =========================================================
 # LOAD AND RECOLOR LOGO
 # =========================================================
-logo_html = ""
 
-if LOGO_PATH.exists():
-    logo_svg = textwrap.dedent(
-    LOGO_PATH.read_text(encoding="utf-8")
-).strip()    
-    logo_svg = logo_svg.replace("#FF600A", PINK)
-    logo_html = logo_svg
-else:
-    logo_html = """
-    <div style="font-size:25px;font-weight:800;color:white">
-        Snapp! Market
-    </div>
-    """
 
 # =========================================================
 # GLOBAL CSS
@@ -515,41 +503,21 @@ render_html(
 # =========================================================
 with st.sidebar:
 
-    render_html(
-        f"""
-        <div style="
-            width:100%;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            padding:18px 0 12px 0;
-        ">
-            <div style="
-                font-family:Arial, sans-serif;
-                font-size:30px;
-                font-weight:900;
-                line-height:1.15;
-                letter-spacing:-1.2px;
-                color:{PINK};
-                text-align:center;
-            ">
-                Snapp<span style="
-                    font-weight:900;
-                    color:{PINK};
-                ">!</span>
-                <span style="
-                    display:block;
-                    font-size:27px;
-                    font-weight:800;
-                    letter-spacing:-0.8px;
-                    margin-top:1px;
-                    color:{PINK};
-                ">Market</span>
-            </div>
-        </div>
+    if LOGO_PATH.exists():
 
+        st.image(
+            str(LOGO_PATH),
+            width=150
+        )
+
+    else:
+        st.warning("SnappMarket logo image not found.")
+
+    render_html(
+        """
         <div class="sidebar-brand">
             <div class="sidebar-kicker">LOGISTICS</div>
+
             <div style="
                 font-size:23px;
                 font-weight:800;
@@ -558,6 +526,7 @@ with st.sidebar:
             ">
                 Decision Lab
             </div>
+
             <div class="sidebar-subtitle">
                 Operations intelligence
             </div>
@@ -2203,33 +2172,39 @@ elif selected_page == "Scenario Analytics":
 
         with map_col:
 
-            st.markdown(
-                '<div class="scenario-panel-title">'
-                'Tehran Zone Map</div>',
-                unsafe_allow_html=True
+          st.markdown(
+        '<div class="scenario-panel-title">'
+        'Tehran Zone Map</div>',
+        unsafe_allow_html=True
+    )
+
+        st.caption(
+            "Illustrative distribution of orders "
+            "across five operational zones."
+        )
+
+        map_path = (
+            BASE_DIR
+            / "assests"
+            / "tehran_map_navy_marked.png"
+        )
+
+        if map_path.exists():
+
+            st.image(
+                str(map_path),
+                use_container_width=True
             )
 
-            st.caption(
-                "Schematic representation of operational zones."
+        else:
+
+            st.error(
+                f"Map image not found: {map_path}"
             )
 
-            map_path = BASE_DIR / "assets" / "tehran_map_navy.png"
 
-            if map_path.exists():
 
-                st.image(
-                    str(map_path),
-                    use_container_width=True
-                )
 
-            else:
-
-                st.warning(
-                    "Map image not found. Place "
-                    "tehran_map_navy.png inside the assets folder."
-                )
-
-        with allocation_col:
 
             st.markdown(
                 '<div class="scenario-panel-title">'
